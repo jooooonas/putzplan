@@ -1,0 +1,31 @@
+{
+    "cleaners": [
+        "Emma",
+        "Sophia",
+        "James",
+        "Michael"
+    ],
+    "rooms": [
+        "Boden",
+        "Küche",
+        "Bäder"
+    ],
+    "startOfPutzplanDate": "2025-04-27",
+    "initialAssignment": {
+        "Emma": "Boden",
+        "Sophia": "Küche",
+        "James": "Bäder"
+    },
+    "hits": {
+        "Emma": 0,
+        "Sophia": 0,
+        "James": 0,
+        "Michael": 0
+    },
+    "misses": {
+        "Emma": 0,
+        "Sophia": 0,
+        "James": 0,
+        "Michael": 0
+    }
+}
