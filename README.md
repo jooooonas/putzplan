@@ -43,14 +43,15 @@ terraform apply -var-file="terraform.tfvars"
 ---
 
 ### 3. Generate a Signed URL
+To sign our cloudfront URL and be able to access the putzplan, we first go into the url-signer directory
 
-#### a) Create a Key Pair
+```bash
+cd url-signer
+```
 
-Generate a CloudFront key pair (follow AWS docs if needed).
+#### a) Add Environment Variables
 
-#### b) Add Environment Variables
-
-Create a `.env` file in the project root:
+Create a `.env` file in the url-signer directory to reference your key created in the previous steps and the cloudfront distribution:
 
 ```bash
 PRIVATE_KEY_PATH="<path to private key file>"
@@ -58,13 +59,13 @@ KEY_PAIR_ID="<key pair ID>"
 RESOURCE_URL="https://<your-cloudfront-domain>/index.html"
 ```
 
-#### c) Install Python Dependencies
+#### b) Install Python Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-#### d) Run the Signer Script
+#### c) Run the Signer Script
 
 ```bash
 python signer.py
