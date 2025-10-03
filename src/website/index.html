@@ -404,7 +404,14 @@
 
     <script>
         const sectionToHeaderMapping = { 'putzplan': 'Putzplan', 'statistics': 'Statistics', 'rules': 'Our rules', 'halloffame': 'Hall of Fame 🏆' }
-        const url = 'https://q2td5pj0bh.execute-api.eu-central-1.amazonaws.com'
+        // we send requests back to the cloudfront distribution which hosts our static website and will route these requests to our backend (lambdas)
+        const url = `https://$${window.location.hostname}/api`
+        // also extract the signed URL parameters for further calls to cloudfront
+        const params = new URLSearchParams(window.location.search);
+        const queryParams = {};
+        params.forEach((value, key) => {
+            queryParams[key] = value;
+        });
         const today = new Date()
         today.setHours(0, 0, 0, 0);
         const tolerancedDelay = 3
@@ -594,67 +601,88 @@
         generateTable();
 
         async function get_entry(roomName, date) {
-            const read_url = new URL(url + '/entries')
-            read_url.searchParams.append('room_name', roomName)
-            read_url.searchParams.append('duty_date', date)
-            read_url.searchParams.append('action', 'READ')
+            const read_url = new URL(url + "/entries")
+            read_url.search = new URLSearchParams({
+                Policy: queryParams["Policy"],
+                Signature: queryParams["Signature"],
+                "Key-Pair-Id": queryParams["Key-Pair-Id"],
+                room_name: roomName,
+                duty_date: date,
+            })
             response = await fetch(read_url)
             result = await response.json()
-            console.log('GET entry Response:', data);
+            console.log("GET entry Response:", data);
             return data;
         }
 
         async function get_entries(date) {
-            const read_url = new URL(url + '/entries')
-            read_url.searchParams.append('duty_date', date)
-            read_url.searchParams.append('action', 'READ')
+            const read_url = new URL(url + "/entries")
+            read_url.searchParams.append("duty_date", date)
+            read_url.search = new URLSearchParams({
+                Policy: queryParams["Policy"],
+                Signature: queryParams["Signature"],
+                "Key-Pair-Id": queryParams["Key-Pair-Id"],
+                duty_date: date,
+            })
             response = await fetch(read_url)
             data = await response.json()
-            console.log('GET entries Response:', data);
+            console.log("GET entries Response:", data);
             return data;
         }
 
         async function get_entries_callback(date, callback) {
-            const read_url = new URL(url + '/entries')
-            read_url.searchParams.append('duty_date', date)
-            read_url.searchParams.append('action', 'READ')
+            const read_url = new URL(url + "/entries")
+            read_url.search = new URLSearchParams({
+                Policy: queryParams["Policy"],
+                Signature: queryParams["Signature"],
+                "Key-Pair-Id": queryParams["Key-Pair-Id"],
+                duty_date: date,
+            })
+            response = await fetch(read_url)
             response = fetch(read_url)
                 .then((response) => response.json())
                 .then((data) => callback(data))
         }
 
         async function get_metadata() {
-            const read_url = new URL(url + '/metadata')
-            read_url.searchParams.append('action', 'RETRIEVE')
+            const read_url = new URL(url + "/metadata")
+            read_url.search = new URLSearchParams({
+                Policy: queryParams["Policy"],
+                Signature: queryParams["Signature"],
+                "Key-Pair-Id": queryParams["Key-Pair-Id"],
+            })
             response = await fetch(read_url)
             data = await response.json()
-            console.log('GET metadata Response:', data);
+            console.log("GET metadata Response:", data);
             return data;
         }
 
         function delete_entry(data, onSuccess) {
-            data['action'] = 'DELETE'
-            fetch(url + '/delete_entry', {
-                method: 'POST',
+            const deleteUrl = new URL(url + "/delete_entry");
+            deleteUrl.search = new URLSearchParams(queryParams).toString();
+            fetch(deleteUrl, {
+                method: "POST",
                 headers: {
-                    'Content-Type': 'application/json'
+                    "Content-Type": "application/json"
                 },
                 body: JSON.stringify(data)
             })
                 .then(response => onSuccess())
-                .catch(error => console.error('Error on delete:', error));
+                .catch(error => console.error("Error on delete:", error));
         }
 
         function add_entry(data, onSuccess) {
-            fetch(url + '/add_entry', {
-                method: 'POST',
+            const addUrl = new URL(url + "/add_entry");
+            addUrl.search = new URLSearchParams(queryParams).toString();
+            fetch(addUrl, {
+                method: "POST",
                 headers: {
-                    'Content-Type': 'application/json'
+                    "Content-Type": "application/json"
                 },
                 body: JSON.stringify(data)
             })
                 .then(response => onSuccess())
-                .catch(error => console.error('Error on add:', error));
+                .catch(error => console.error("Error on add:", error));
         }
 
         // Show some emojis

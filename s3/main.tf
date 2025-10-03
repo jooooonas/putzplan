@@ -15,31 +15,21 @@ resource "aws_s3_bucket" "putzplan_tracker" {
   bucket = "putzplan-tracker"
 }
 
-# resource "aws_s3_object" "object" {
-#   for_each = { for file in local.website_files : file => file }
+resource "aws_s3_object" "object" {
+  for_each = { for file in local.website_files : file => file }
 
-#   bucket = aws_s3_bucket.putzplan.id
-#   key    = each.key
-#   source = "${var.website_files_path}/${each.key}"
-#   etag   = filemd5("${var.website_files_path}/${each.key}")
-
-
-#   content_type = lookup({
-#     html = "text/html"
-#     css  = "text/css"
-#     js   = "application/javascript"
-#   }, split(".", each.key)[length(split(".", each.key)) - 1], "binary/octet-stream")
-# }
-
-resource "aws_s3_object" "index" {
   bucket = aws_s3_bucket.putzplan.id
-  key    = "index.html"
-  content = templatefile("${var.website_files_path}/index.html.tpl", {
-    api_gateway_url = var.lambda_endpoint
-  })
-  content_type = "text/html"
-}
+  key    = each.key
+  source = "${var.website_files_path}/${each.key}"
+  etag   = filemd5("${var.website_files_path}/${each.key}")
 
+
+  content_type = lookup({
+    html = "text/html"
+    css  = "text/css"
+    js   = "application/javascript"
+  }, split(".", each.key)[length(split(".", each.key)) - 1], "binary/octet-stream")
+}
 
 resource "aws_s3_bucket_website_configuration" "static_website" {
 
