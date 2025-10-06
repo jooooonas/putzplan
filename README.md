@@ -26,7 +26,7 @@ Follow [this AWS tutorial](https://docs.aws.amazon.com/AmazonCloudFront/latest/D
 ### 2. Setup your Metadata
 
 In the root of the project is a file called `sample-metadata.json` which defines the people who need to clean and the rooms that need to be cleaned. Edit this file or create a file with the same structure in the root of the project in order to define your participants.
-The name of the file is expected as a variable for the terraform scripts.
+The name of the file is expected as a variable for the Terraform scripts.
 
 ---
 
@@ -39,7 +39,7 @@ key_group_cloudfront = "<key group ID>"
 metadata_filename = "<filename-metadata.json>"
 ```
 
-Alternatively, you can pass this variable directly when running Terraform.
+Alternatively, you can pass the variables directly when running Terraform.
 
 Initialize and apply the Terraform configuration:
 
