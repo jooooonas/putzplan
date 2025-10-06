@@ -31,6 +31,12 @@ resource "aws_s3_object" "object" {
   }, split(".", each.key)[length(split(".", each.key)) - 1], "binary/octet-stream")
 }
 
+resource "aws_s3_object" "metdata" {
+  bucket = aws_s3_bucket.putzplan_tracker.id
+  key    = var.metadata_filename
+  source = var.metadata_filename
+}
+
 resource "aws_s3_bucket_website_configuration" "static_website" {
 
   bucket = aws_s3_bucket.putzplan.id

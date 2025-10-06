@@ -7,3 +7,8 @@ variable "lambda_endpoint" {
   type        = string
   description = "endpoint of the gateway to access the lambda function"
 }
+
+variable "metadata_filename" {
+  type        = string
+  description = "Name of the JSON-file that contains the metadata in same manner as sample-metadata.json"
+}

@@ -24,6 +24,7 @@ module "s3" {
   source             = "./s3"
   website_files_path = "${path.module}/src/website"
   lambda_endpoint    = module.lambda.lambda_endpoint
+  metadata_filename  = var.metadata_filename
 }
 
 module "cfd" {
@@ -50,7 +51,7 @@ module "lambda" {
   s3_bucket_url              = module.s3.s3_endpoint
   metadata_bucket_arn        = module.s3.metadata_bucket_arn
   metadata_bucket_name       = module.s3.metadata_bucket_name
-  metadata_json_filepath     = "sample-metadata.json"
+  metadata_json_filepath     = var.metadata_filename
   region                     = data.aws_region.current.name
 }
 

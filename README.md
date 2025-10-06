@@ -23,12 +23,20 @@ Follow [this AWS tutorial](https://docs.aws.amazon.com/AmazonCloudFront/latest/D
 
 ---
 
-### 2. Configure Terraform
+### 2. Setup your Metadata
 
-Create a `terraform.tfvars` file in the project root with the CloudFront Key Group ID you just created:
+In the root of the project is a file called `sample-metadata.json` which defines the people who need to clean and the rooms that need to be cleaned. Edit this file or create a file with the same structure in the root of the project in order to define your participants.
+The name of the file is expected as a variable for the terraform scripts.
+
+---
+
+### 3. Configure Terraform
+
+Create a `terraform.tfvars` file in the project root with the CloudFront Key Group ID you just created and the filename of your metadata JSON:
 
 ```hcl
 key_group_cloudfront = "<key group ID>"
+metadata_filename = "<filename-metadata.json>"
 ```
 
 Alternatively, you can pass this variable directly when running Terraform.
@@ -42,7 +50,7 @@ terraform apply -var-file="terraform.tfvars"
 
 ---
 
-### 3. Generate a Signed URL
+### 4. Generate a Signed URL
 To sign our cloudfront URL and be able to access the putzplan, we first go into the url-signer directory
 
 ```bash
